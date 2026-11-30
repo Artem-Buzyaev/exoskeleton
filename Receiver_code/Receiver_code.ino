@@ -1,4 +1,12 @@
-#include <TroykaIMU.h>
+
+#include <TroykaIMU.h> // Библиотека для работы с модулями IMU
+
+#include <SoftwareSerial.h>
+
+#define BT_RX 5  // На ESP8266 подключается к TXD на HC-06
+#define BT_TX 4  // На ESP8266 подключается к RXD на HC-06
+
+SoftwareSerial BluetoothSerial(BT_RX, BT_TX);
 
 #include <nRF24L01.h>
 /*
@@ -38,6 +46,7 @@ float angles[6];
 
 void setup() {
   Serial.begin(115200);
+  BluetoothSerial.begin(9600);
    gyroscope.begin(); // Инициализируем гироскоп
   accelerometer.begin(); // Инициализируем 
   filter.begin(); // Устанавливаем калибровочные данные
@@ -84,15 +93,15 @@ if (radio.available(&pipe)) {
     }
   }
   
-  Serial.print("Данные [ ");
+  // Serial.print("Данные [ ");
     for (int i = 0; i < 6; i++) {
-      Serial.print(angles[i]);
-      Serial.print(' ');
+      BluetoothSerial.print(angles[i]);
+      BluetoothSerial.print(";");
       
       
       
     }
-    Serial.println(" ]");
+    BluetoothSerial.println();
 }
 
 
